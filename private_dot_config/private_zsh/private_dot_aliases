@@ -1,3 +1,5 @@
 alias pacc='doas /usr/bin/xbps-install -Su'
-alias reboot='doas /usr/bin/reboot'
-alias poweroff='doas /usr/bin/poweroff'
+alias reboot='doas /usr/bin/dinit-reboot'
+alias poweroff='doas /usr/bin/dinit-poweroff'
+alias mutt='(cd /tmp && island run --profile=mutt -- mutt)'
+alias signal='(cd /tmp && island run --profile=signal -- signal-desktop)' 
