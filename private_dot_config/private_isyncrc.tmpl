@@ -3,6 +3,7 @@ Host		mail.runbox.com
 User		{{ .userRunbox }}
 PassCmd		"/usr/bin/passage runbox-msmtp"
 TLSType		IMAPS
+TLSVersions	+1.3 +1.2 -1.1 -1.0
 
 MaildirStore	runbox-local
 Path		~/Mail/runbox/
@@ -14,6 +15,7 @@ Host		imap.exmail.qq.com
 User		{{ .userBimsa }}
 PassCmd		"/usr/bin/passage bimsa-email"
 TLSType		IMAPS
+TLSVersions	+1.3 -1.2 -1.1 -1.0
 
 MaildirStore	bimsa-local
 Path		~/Mail/bimsa/
@@ -25,6 +27,7 @@ Host		disroot.org
 User		{{ .userDis }}
 PassCmd		"/usr/bin/passage {{ .emailDis }}"
 TLSType		IMAPS
+TLSVersions	+1.3 -1.2 -1.1 -1.0
 
 MaildirStore	disroot-local
 Path		~/Mail/disroot/
@@ -37,6 +40,7 @@ User		{{ .emailGmail }}
 AuthMechs	XOAUTH2
 PassCmd		"pizauth show google"
 TLSType		IMAPS
+TLSVersions	+1.3 -1.2 -1.1 -1.0
 
 MaildirStore	gmail-local
 Path		~/Mail/gmail/
@@ -49,6 +53,7 @@ User		{{ .emailUni1 }}
 AuthMechs	XOAUTH2
 PassCmd		"pizauth show uni1"
 TLSType		IMAPS
+TLSVersions	+1.3 -1.2 -1.1 -1.0
 
 MaildirStore	uni1-local
 Path		~/Mail/uni1/
