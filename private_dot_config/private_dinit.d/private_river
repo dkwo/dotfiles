@@ -4,3 +4,4 @@ load-options : export-passwd-vars
 working-dir = $HOME
 command = /usr/bin/river -no-xwayland -log-level warning
 log-type = buffer
+log-buffer-size = 65536

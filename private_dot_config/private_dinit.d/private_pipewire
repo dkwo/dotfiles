@@ -2,3 +2,4 @@ type = process
 env-file = env-var-xdg
 command = /usr/bin/pipewire
 log-type = buffer
+log-buffer-size = 65536
