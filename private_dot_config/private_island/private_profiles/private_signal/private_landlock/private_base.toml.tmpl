@@ -26,6 +26,10 @@ parent = [
 ]
 
 [[variable]]
+name = "XDG_DATA_HOME"
+literal = ["{{ .chezmoi.homeDir }}/.local/share"]
+
+[[variable]]
 name = "XDG_CONFIG_HOME"
 literal = ["{{ .chezmoi.homeDir }}/.config"]
 
@@ -56,7 +60,7 @@ parent = [
     "${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY}",
     "${XDG_RUNTIME_DIR}/pulse",
     "${XDG_CACHE_HOME}/mesa_shader_cache",
-    "${XDG_CONFIG_HOME}/Signal",
+    "${XDG_DATA_HOME}/Signal",
     "/dev/video0",
 ]
 
