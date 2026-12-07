@@ -6,5 +6,4 @@ vis.events.subscribe(vis.events.FILE_SAVE_PRE, function(file, path)
 	if file.size ~= 0 and file:content(file.size - 1, 1) ~= "\n" then
 		file:insert(file.size, "\n")
 	end
-	return true
 end)
