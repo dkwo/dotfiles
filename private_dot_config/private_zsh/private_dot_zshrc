@@ -8,7 +8,7 @@ setopt interactive_comments
 
 HISTSIZE=100
 SAVEHIST=100
-HISTFILE="/tmp/zsh.history"
+HISTFILE="$XDG_RUNTIME_DIR/zsh.history"
 
 autoload -U compinit
 zstyle ':completion:*' menu select
