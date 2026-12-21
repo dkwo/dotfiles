@@ -1,19 +1,13 @@
-abi = 6
+abi = 10
 
-# Deny all supported access by default.
 [[ruleset]]
 handled_access_fs = ["abi.all"]
-handled_access_net = ["abi.all"]
+handled_access_net = ["bind_tcp", "connect_tcp"]
 scoped = ["abi.all"]
 
-# msmtp and isync
 [[net_port]]
 allowed_access = ["connect_tcp"]
-port = [
-    587,
-    465,
-    993,
-]
+port = [53, 465, 587, 993]
 
 [[variable]]
 name = "XDG_CONFIG_HOME"
@@ -27,53 +21,45 @@ literal = ["/run/user/{{ .chezmoi.uid }}"]
 name = "HOME"
 literal = ["{{ .chezmoi.homeDir }}"]
 
-[[variable]]
-name = "QUEUEDIR"
-literal = ["{{ .chezmoi.homeDir }}/Mail/msmtpqueue"]
-
-# User configuration files.
 [[path_beneath]]
-allowed_access = [
-    "read_dir",
-    "read_file",
-    "refer",
-]
+allowed_access = ["read_file"]
 parent = [
-    "${HOME}/.passage",
+    "${HOME}/.passage/identities",
+    "${HOME}/.passage/store/bimsa-email.age",
+    "${HOME}/.passage/store/runbox-msmtp.age",
+    "${HOME}/.passage/store/{{ .emailDis }}.age",
     "${XDG_CONFIG_HOME}/isyncrc",
     "${XDG_CONFIG_HOME}/msmtp/config",
 ]
 
-# Allow read/write access to Mail folders.
+[[path_beneath]]
+allowed_access = ["abi.read_write"]
+parent = ["${XDG_RUNTIME_DIR}/pizauth/pizauth.sock"]
+
 [[path_beneath]]
 allowed_access = [
-    "abi.read_write",
-    "make_reg",
-    "remove_file",
+    "read_dir", "read_file", "write_file", "truncate", "refer",
+    "make_dir", "make_reg", "remove_dir", "remove_file",
 ]
 parent = [
-    "${XDG_RUNTIME_DIR}/pizauth",
     "${HOME}/Mail/disroot",
     "${HOME}/Mail/gmail",
     "${HOME}/Mail/bimsa",
     "${HOME}/Mail/uni1",
     "${HOME}/Mail/runbox",
-    "${HOME}/Mail/msmtpqueue",
 ]
 
-# msmtp writes to /tmp
 [[path_beneath]]
-allowed_access = [
-    "abi.read_write",
-    "make_reg"
-]
-parent = [
-    "/tmp",
-]
+allowed_access = ["read_dir", "read_file", "write_file", "truncate", "make_reg", "remove_file"]
+parent = ["${HOME}/Mail/msmtpqueue"]
 
-# Safe writable devices.
+# msmtp calls tmpfile() for message headers.
 [[path_beneath]]
-allowed_access = ["abi.read_write"]
+allowed_access = ["read_file", "write_file"]
+parent = ["/tmp"]
+
+[[path_beneath]]
+allowed_access = ["read_file", "write_file"]
 parent = [
     "/dev/full",
     "/dev/null",
@@ -82,13 +68,8 @@ parent = [
     "/dev/zero",
 ]
 
-# System configuration and introspection files.
 [[path_beneath]]
-allowed_access = [
-    "read_dir",
-    "read_file",
-    "refer",
-]
+allowed_access = ["read_dir", "read_file"]
 parent = [
     "/usr/share",
     "/etc/fonts",
@@ -98,8 +79,6 @@ parent = [
     "/proc/cpuinfo",
 ]
 
-# pedantically list
-# Allow read/execute access to system directories.
 [[path_beneath]]
 allowed_access = ["abi.read_execute"]
 parent = [
@@ -108,14 +87,11 @@ parent = [
     "/usr/bin/pizauth",
     "/usr/bin/age",
     "/usr/bin/passage",
-    "/usr/bin/git",
     "/usr/bin/bash",
-    "/usr/bin/qrencode",
     "/usr/bin/cat",
     "/usr/bin/echo",
     "/usr/bin/rm",
     "/usr/bin/mv",
-    "/usr/bin/tree",
     "/usr/bin/tail",
     "/usr/bin/sed",
     "/usr/bin/head",
@@ -125,12 +101,8 @@ parent = [
     "/usr/bin/getopt",
     "/usr/bin/env",
     "/usr/bin/base64",
-    "/usr/bin/pkill",
-    "/usr/bin/sleep",
     "/usr/bin/mktemp",
     "/usr/bin/mbsync",
-    "/usr/bin/mbsync-get-cert",
-    "/usr/bin/mdconvert",
     "/usr/bin/msmtp",
     "/usr/bin/dash",
 ]
