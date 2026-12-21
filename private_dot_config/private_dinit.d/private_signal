@@ -1,0 +1,8 @@
+type = process
+env-file = env-var-xdg
+depends-on: way-secure@signal
+depends-on: app-tmp@signal
+working-dir = "$XDG_RUNTIME_DIR/tmp/signal"
+command = /usr/bin/island run --profile=signal -- signal-desktop
+log-type = buffer
+restart = false
