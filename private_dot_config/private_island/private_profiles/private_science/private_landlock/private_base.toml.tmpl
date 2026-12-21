@@ -1,0 +1,87 @@
+abi = 10
+
+[[ruleset]]
+handled_access_fs = ["abi.all"]
+handled_access_net = ["abi.all"]
+scoped = ["abi.all"]
+
+[[net_port]]
+allowed_access = ["bind_tcp"]
+port = [8888]
+
+[[variable]]
+name = "XDG_CONFIG_HOME"
+literal = [{{ env "XDG_CONFIG_HOME" | default (joinPath .chezmoi.homeDir ".config") | quote }}]
+
+[[variable]]
+name = "XDG_CACHE_HOME"
+literal = [{{ env "XDG_CACHE_HOME" | default (joinPath .chezmoi.homeDir ".cache") | quote }}]
+
+[[variable]]
+name = "XDG_DATA_HOME"
+literal = [{{ env "XDG_DATA_HOME" | default (joinPath .chezmoi.homeDir ".local/share") | quote }}]
+
+[[path_beneath]]
+allowed_access = ["abi.read_execute"]
+parent = [
+    "/usr/bin",
+    "/usr/lib",
+    "/usr/share/texmf-dist/scripts",
+]
+
+[[path_beneath]]
+allowed_access = ["read_file", "read_dir"]
+parent = [
+    "/usr/share",
+    "/usr/include",
+    "/etc/fonts",
+    "/etc/jupyter",
+    "/var/cache/fontconfig",
+    "/var/lib/texmf",
+    "/sys/devices/system/cpu",
+    "${XDG_CONFIG_HOME}/vis",
+    "${XDG_CONFIG_HOME}/latexmk",
+    "${XDG_DATA_HOME}/texmf",
+]
+
+[[path_beneath]]
+allowed_access = ["read_file"]
+parent = [
+    "/etc/passwd",
+    "/etc/group",
+    "/etc/nsswitch.conf",
+    "/etc/localtime",
+    "/proc/cpuinfo",
+    "/proc/meminfo",
+    "/proc/stat",
+    "/dev/random",
+    "/dev/urandom",
+    "${XDG_CONFIG_HOME}/git/config",
+]
+
+[[path_beneath]]
+allowed_access = ["read_file", "write_file", "ioctl_dev"]
+parent = ["/dev/null", "/dev/zero", "/dev/tty"]
+
+[[path_beneath]]
+allowed_access = [
+    "read_dir", "read_file", "write_file", "truncate", "refer",
+    "make_reg", "make_dir", "make_sym", "remove_file", "remove_dir",
+]
+parent = [
+    "{{ .chezmoi.homeDir }}/Documents",
+    "${XDG_CONFIG_HOME}/aspell",
+    "${XDG_CONFIG_HOME}/sage",
+    "${XDG_CONFIG_HOME}/ipython",
+    "${XDG_CONFIG_HOME}/jupyter",
+    "${XDG_DATA_HOME}/jupyter",
+    "${XDG_CONFIG_HOME}/maxima",
+    "${XDG_CONFIG_HOME}/texlive/texmf-config",
+    "${XDG_CACHE_HOME}/texlive/texmf-var",
+    "${XDG_CACHE_HOME}/matplotlib",
+    "${XDG_CACHE_HOME}/science-tmp",
+]
+
+[[path_beneath]]
+allowed_access = ["make_sock"]
+parent = ["${XDG_DATA_HOME}/jupyter/runtime"]

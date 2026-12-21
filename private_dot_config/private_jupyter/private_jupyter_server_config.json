@@ -1,0 +1,14 @@
+{
+    "ServerApp": {
+        "ip": "127.0.0.1",
+        "port": 8888,
+        "port_retries": 0,
+        "open_browser": false
+    },
+    "KernelManager": {
+        "transport": "ipc"
+    },
+    "LabApp": {
+        "extension_manager": "readonly"
+    }
+}

@@ -1,0 +1,40 @@
+{{ $config := env "XDG_CONFIG_HOME" | default (joinPath .chezmoi.homeDir ".config") -}}
+{{ $cache := env "XDG_CACHE_HOME" | default (joinPath .chezmoi.homeDir ".cache") -}}
+{{ $data := env "XDG_DATA_HOME" | default (joinPath .chezmoi.homeDir ".local/share") -}}
+workspace = false
+
+[[env]]
+name = "SAL_USE_VCLPLUGIN"
+literal = "qt6"
+
+[[env]]
+name = "TMPDIR"
+literal = "{{ $cache }}/science-tmp"
+
+[[env]]
+name = "ASPELL_CONF"
+literal = "per-conf {{ $config }}/aspell/aspell.conf; personal {{ $config }}/aspell/en.pws; repl {{ $config }}/aspell/en.prepl"
+
+[[env]]
+name = "TEXMFVAR"
+literal = "{{ $cache }}/texlive/texmf-var"
+
+[[env]]
+name = "TEXMFHOME"
+literal = "{{ $data }}/texmf"
+
+[[env]]
+name = "TEXMFCONFIG"
+literal = "{{ $config }}/texlive/texmf-config"
+
+[[env]]
+name = "DOT_SAGE"
+literal = "{{ $config }}/sage"
+
+[[env]]
+name = "IPYTHONDIR"
+literal = "{{ $config }}/ipython"
+
+[[env]]
+name = "MAXIMA_USERDIR"
+literal = "{{ $config }}/maxima"
