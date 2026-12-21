@@ -11,10 +11,8 @@ allowed_access = ["abi.read_execute"]
 parent = [
     "/usr/lib",
     "/usr/bin/mktemp",
-    "/usr/bin/dash",
-    "/usr/bin/printf",
+    "/usr/bin/sh",
     "/usr/bin/readlink",
-    "/usr/bin/echo",
     "/usr/bin/date",
     "/usr/bin/rm",
     "/usr/bin/curl",
@@ -24,24 +22,9 @@ parent = [
     "/usr/bin/cp",
     "/usr/bin/sfeed",
     "/usr/bin/sfeed_xmlenc",
-    "/usr/bin/sfeed_curses",
-    "/usr/bin/sfeed_html",
-    "/usr/bin/sfeed_mbox",
-    "/usr/bin/sfeed_plain",
-    "/usr/bin/sfeed_web",
-    "/usr/bin/sfeed_atom",
-    "/usr/bin/sfeed_frames",
-    "/usr/bin/sfeed_json",
-    "/usr/bin/sfeed_opml_export",
-    "/usr/bin/sfeed_twtxt",
-    "/usr/bin/sfeed_content",
-    "/usr/bin/sfeed_gopher",
-    "/usr/bin/sfeed_markread",
-    "/usr/bin/sfeed_opml_import",
     "/usr/bin/sfeed_update",
     "/usr/bin/sort",
     "/usr/bin/touch",
-    "/usr/bin/kill",
     "/usr/bin/xargs",
     "/usr/bin/mkdir",
 ]
@@ -80,7 +63,7 @@ parent = ["${XDG_RUNTIME_DIR}/feeds-tmp"]
 
 # Safe writable devices.
 [[path_beneath]]
-allowed_access = ["abi.read_write"]
+allowed_access = ["read_file", "write_file"]
 parent = [
     "/dev/full",
     "/dev/null",
@@ -89,18 +72,10 @@ parent = [
     "/dev/zero",
 ]
 
-# System configuration and introspection files.
 [[path_beneath]]
-allowed_access = [
-    "read_dir",
-    "read_file",
-    "refer",
-]
+allowed_access = ["read_dir", "read_file"]
 parent = [
     "/usr/share",
-    "/etc/fonts",
     "/etc/resolv.conf",
     "/etc/ssl/certs",
-    "/proc/self",
-    "/proc/cpuinfo",
 ]
