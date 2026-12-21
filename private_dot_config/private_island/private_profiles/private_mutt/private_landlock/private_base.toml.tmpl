@@ -22,11 +22,15 @@ name = "XDG_STATE_HOME"
 literal = ["{{ .chezmoi.homeDir }}/.local/state"]
 
 [[variable]]
+name = "XDG_RUNTIME_DIR"
+literal = ["/run/user/{{ .chezmoi.uid }}"]
+
+[[variable]]
 name = "HOME"
 literal = ["{{ .chezmoi.homeDir }}"]
 
 [[path_beneath]]
-allowed_access = ["abi.read_write"]
+allowed_access = ["read_file", "write_file", "ioctl_dev"]
 parent = [
     "/dev/full",
     "/dev/null",
@@ -37,11 +41,7 @@ parent = [
 ]
 
 [[path_beneath]]
-allowed_access = [
-    "read_dir",
-    "read_file",
-    "refer",
-]
+allowed_access = ["read_dir", "read_file"]
 parent = [
     "/proc/self",
     "/proc/cpuinfo",
@@ -54,14 +54,11 @@ parent = [
     "/etc/nsswitch.conf",
     "/etc/passwd",
     "/etc/group",
+    "/etc/mime.types",
 ]
 
 [[path_beneath]]
-allowed_access = [
-    "read_dir",
-    "read_file",
-    "refer",
-]
+allowed_access = ["read_dir", "read_file"]
 parent = [
     "${XDG_CONFIG_HOME}/mutt",
     "${XDG_DATA_HOME}/abook",
@@ -71,25 +68,20 @@ parent = [
 
 [[path_beneath]]
 allowed_access = [
-    "abi.read_write",
-    "make_reg",
-    "remove_file",
+    "read_dir", "read_file", "write_file", "truncate", "refer",
+    "make_dir", "make_reg", "remove_dir", "remove_file",
 ]
 parent = [
     "${HOME}/Mail",
     "${XDG_CACHE_HOME}/mutt",
+    "${XDG_STATE_HOME}/mutt",
     "${XDG_STATE_HOME}/w3m",
+    "${XDG_RUNTIME_DIR}/tmp/mutt",
 ]
 
 [[path_beneath]]
-allowed_access = [
-    "abi.read_write",
-    "make_reg"
-]
-parent = [
-    "/tmp",
-    "/var/tmp",
-]
+allowed_access = ["make_sym"]
+parent = ["${XDG_RUNTIME_DIR}/tmp/mutt"]
 
 [[path_beneath]]
 allowed_access = ["abi.read_execute"]

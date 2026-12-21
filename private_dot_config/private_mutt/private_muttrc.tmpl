@@ -1,5 +1,5 @@
   set hostname = {{ .chezmoi.hostname | quote }}
-  set attach_save_dir = "/tmp"
+  set attach_save_dir = "$tmpdir"
 # bind index,pager \Cp sidebar-prev
   bind pager <up> previous-line
   bind pager <down> next-line
@@ -28,7 +28,7 @@ unset markers
   set strict_threads	= yes
   set status_format     = "-%r- %f%?t? Tag:%t?%?p? Post:%p? -%>-"
   set timeout           = 3
-  set tmpdir            = /tmp
+  set tmpdraftdir       = "${XDG_STATE_HOME}/mutt"
 #set collapse_unread="yes"
 
 alternative_order text/plain text/enriched text/html
