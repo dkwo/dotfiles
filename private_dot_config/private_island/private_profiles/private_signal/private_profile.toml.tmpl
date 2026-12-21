@@ -15,3 +15,7 @@ literal = "wayland"
 [[env]]
 name = "TMPDIR"
 literal = "/run/user/{{ .chezmoi.uid }}/tmp/signal"
+
+[[env]]
+name = "PULSE_SERVER"
+literal = "unix:/run/user/{{ .chezmoi.uid }}/pulse/native"
