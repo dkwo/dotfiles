@@ -1,0 +1,12 @@
+{{ template "island-audio.toml" . }}
+[[path_beneath]]
+allowed_access = ["abi.read_execute"]
+parent = ["/usr/bin/pipewire"]
+
+[[path_beneath]]
+allowed_access = ["abi.read_write"]
+parent = ["${XDG_RUNTIME_DIR}/pipewire"]
+
+[[path_beneath]]
+allowed_access = ["read_file", "write_file", "truncate", "make_reg", "make_sock", "remove_file"]
+parent = ["${XDG_RUNTIME_DIR}/pulse"]

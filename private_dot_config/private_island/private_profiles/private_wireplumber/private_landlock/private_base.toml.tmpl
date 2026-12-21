@@ -1,0 +1,21 @@
+{{ template "island-audio.toml" . }}
+[[path_beneath]]
+allowed_access = ["abi.read_execute"]
+parent = ["/usr/bin/wireplumber"]
+
+[[path_beneath]]
+allowed_access = ["read_dir", "read_file"]
+parent = ["${HOME}/.config/wireplumber"]
+
+[[path_beneath]]
+allowed_access = ["abi.read_write"]
+parent = [
+    "${XDG_RUNTIME_DIR}/pipewire/pipewire-0-manager",
+    "${XDG_RUNTIME_DIR}/pipewire/pipewire-0",
+]
+
+[[path_beneath]]
+allowed_access = [
+    "read_dir", "read_file", "write_file", "truncate", "make_reg", "remove_file",
+]
+parent = ["${HOME}/.local/state/wireplumber"]

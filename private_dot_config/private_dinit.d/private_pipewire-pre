@@ -1,0 +1,4 @@
+type = scripted
+env-file = env-var-xdg
+command = /usr/bin/mkdir -p -m 700 "$PIPEWIRE_RUNTIME_DIR" "$XDG_RUNTIME_DIR/pulse" "$XDG_STATE_HOME/wireplumber"
+restart = false

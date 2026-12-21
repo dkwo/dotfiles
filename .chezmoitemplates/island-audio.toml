@@ -1,0 +1,53 @@
+abi = 10
+
+[[ruleset]]
+handled_access_fs = ["abi.all"]
+handled_access_net = ["abi.all"]
+scoped = ["abi.all"]
+
+[[variable]]
+name = "HOME"
+literal = ["{{ .chezmoi.homeDir }}"]
+
+[[variable]]
+name = "XDG_RUNTIME_DIR"
+literal = ["/run/user/{{ .chezmoi.uid }}"]
+
+[[path_beneath]]
+allowed_access = ["abi.read_execute"]
+parent = [
+{{- if eq .chezmoi.arch "arm64" }}
+    "/usr/lib/ld-linux-aarch64.so.1",
+{{- else }}
+    "/usr/lib/ld-linux-x86-64.so.2",
+{{- end }}
+]
+
+[[path_beneath]]
+allowed_access = ["read_dir", "read_file"]
+parent = [
+    "/usr/lib",
+    "/usr/share",
+    "/sys",
+    "/run/udev/data",
+    "/proc/asound",
+    "${HOME}/.config/pipewire",
+]
+
+[[path_beneath]]
+allowed_access = ["read_file"]
+parent = [
+    "/dev/urandom",
+    "/etc/passwd",
+    "/etc/group",
+    "/etc/nsswitch.conf",
+    "/proc/cpuinfo",
+]
+
+[[path_beneath]]
+allowed_access = ["read_file", "write_file"]
+parent = ["/dev/null", "/dev/zero"]
+
+[[path_beneath]]
+allowed_access = ["read_dir", "read_file", "write_file", "ioctl_dev"]
+parent = ["/dev/snd", "/dev/video0"]
