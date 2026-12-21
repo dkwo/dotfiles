@@ -1,0 +1,9 @@
+workspace = false
+
+[[env]]
+name = "WAYLAND_DISPLAY"
+literal = "way-secure/firefox/wayland"
+
+[[env]]
+name = "TMPDIR"
+literal = "/run/user/{{ .chezmoi.uid }}/tmp/firefox"

@@ -1,13 +1,11 @@
 abi = 10
 
-# Deny all supported access by default.
 [[ruleset]]
 handled_access_fs = ["abi.all"]
 scoped = ["abi.all"]
 
-# Allow read/execute access to system directories.
 [[path_beneath]]
-allowed_access = ["abi.read_execute"]
+allowed_access = ["read_dir", "read_file", "execute"]
 parent = ["/usr/bin/firefox", "/usr/lib"]
 
 [[variable]]
@@ -22,46 +20,35 @@ literal = ["{{ .chezmoi.homeDir }}/.cache"]
 name = "XDG_RUNTIME_DIR"
 literal = ["/run/user/{{ .chezmoi.uid }}"]
 
-[[variable]]
-name = "WAYLAND_DISPLAY"
-literal = ["wayland-1"]
-
-# Allow read/write access to a shared directory.
 [[path_beneath]]
 allowed_access = ["abi.read_write"]
+parent = ["${XDG_RUNTIME_DIR}/way-secure/firefox/wayland"]
+
+[[path_beneath]]
+allowed_access = [
+    "read_dir", "read_file", "write_file", "truncate", "refer",
+    "make_dir", "make_reg", "make_sock", "make_sym", "remove_dir", "remove_file",
+]
 parent = [
-    "/tmp",
+    "${XDG_RUNTIME_DIR}/tmp/firefox",
     "/proc",
-    "${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY}",
-    "${XDG_RUNTIME_DIR}/pulse",
     "${XDG_CACHE_HOME}/mozilla/firefox",
     "${XDG_CONFIG_HOME}/mozilla/firefox",
     "${XDG_CONFIG_HOME}/gtk-3.0",
     "${XDG_CONFIG_HOME}/glib-2.0/settings",
 ]
 
-# Safe writable devices.
 [[path_beneath]]
-allowed_access = ["abi.read_write"]
+allowed_access = ["read_file"]
 parent = [
     "/dev/full",
     "/dev/null",
     "/dev/random",
     "/dev/urandom",
     "/dev/zero",
+    "/etc/resolv.conf",
 ]
 
-# System configuration and introspection files.
 [[path_beneath]]
-allowed_access = [
-    "read_dir",
-    "read_file",
-    "refer",
-]
-parent = [
-    "/usr/share",
-    "/etc/fonts",
-    "/etc/resolv.conf",
-    "/proc/self",
-    "/proc/cpuinfo",
-]
+allowed_access = ["read_dir", "read_file"]
+parent = ["/usr/share", "/etc/fonts"]
