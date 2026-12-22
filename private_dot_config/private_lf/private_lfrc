@@ -55,7 +55,7 @@ cmd open ${{
 
 # move current file or selected files to trash folder
 # (also see 'man mv' for backup/overwrite options)
-cmd trash %set -f; mv $fx ~/.trash
+cmd trash %set -f; mkdir -p -- "$HOME/.trash" && mv --backup=numbered -t "$HOME/.trash" -- $fx
 
 # define a custom 'delete' command
 # cmd delete ${{
