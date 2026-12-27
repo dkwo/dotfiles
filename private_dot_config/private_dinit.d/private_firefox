@@ -1,8 +1,9 @@
 type = process
+load-options = export-service-name
 env-file = env-var-xdg
 depends-on: way-secure@firefox
 depends-on: app-tmp@firefox
 working-dir = "$XDG_RUNTIME_DIR/tmp/firefox"
-command = /usr/bin/island run --profile=firefox -- firefox
+command = /usr/bin/island run --profile=$DINIT_SERVICE -- firefox
 log-type = buffer
 restart = false
