@@ -1,26 +1,9 @@
-abi = 10
-
-[[ruleset]]
-handled_access_fs = ["abi.all"]
-handled_access_net = ["bind_tcp", "connect_tcp"]
-scoped = ["abi.all"]
-
+{{ template "island.toml" (dict "net" `["bind_tcp", "connect_tcp"]`) }}
 [[net_port]]
 allowed_access = ["connect_tcp"]
 port = [53, 465, 587, 993]
 
-[[variable]]
-name = "XDG_CONFIG_HOME"
-literal = ["{{ .chezmoi.homeDir }}/.config"]
-
-[[variable]]
-name = "XDG_RUNTIME_DIR"
-literal = ["/run/user/{{ .chezmoi.uid }}"]
-
-[[variable]]
-name = "HOME"
-literal = ["{{ .chezmoi.homeDir }}"]
-
+{{ template "island-vars.toml" (list .chezmoi "XDG_CONFIG_HOME" "XDG_RUNTIME_DIR" "HOME") }}
 [[path_beneath]]
 allowed_access = ["read_file"]
 parent = [
@@ -58,16 +41,7 @@ parent = ["${HOME}/Mail/msmtpqueue"]
 allowed_access = ["read_file", "write_file"]
 parent = ["/tmp"]
 
-[[path_beneath]]
-allowed_access = ["read_file", "write_file"]
-parent = [
-    "/dev/full",
-    "/dev/null",
-    "/dev/random",
-    "/dev/urandom",
-    "/dev/zero",
-]
-
+{{ template "island-rw-devices.toml" }}
 [[path_beneath]]
 allowed_access = ["read_dir", "read_file"]
 parent = [

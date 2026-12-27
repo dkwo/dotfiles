@@ -1,0 +1,10 @@
+abi = 10
+
+{{ with get . "comment" }}{{ . }}
+{{ end -}}
+[[ruleset]]
+handled_access_fs = ["abi.all"]
+{{- with get . "net" }}
+handled_access_net = {{ . }}
+{{- end }}
+scoped = ["abi.all"]

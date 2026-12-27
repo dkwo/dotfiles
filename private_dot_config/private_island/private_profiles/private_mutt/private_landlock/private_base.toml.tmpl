@@ -1,34 +1,5 @@
-abi = 10
-
-[[ruleset]]
-handled_access_fs = ["abi.all"]
-handled_access_net = ["abi.all"]
-scoped = ["abi.all"]
-
-[[variable]]
-name = "XDG_CONFIG_HOME"
-literal = ["{{ .chezmoi.homeDir }}/.config"]
-
-[[variable]]
-name = "XDG_CACHE_HOME"
-literal = ["{{ .chezmoi.homeDir }}/.cache"]
-
-[[variable]]
-name = "XDG_DATA_HOME"
-literal = ["{{ .chezmoi.homeDir }}/.local/share"]
-
-[[variable]]
-name = "XDG_STATE_HOME"
-literal = ["{{ .chezmoi.homeDir }}/.local/state"]
-
-[[variable]]
-name = "XDG_RUNTIME_DIR"
-literal = ["/run/user/{{ .chezmoi.uid }}"]
-
-[[variable]]
-name = "HOME"
-literal = ["{{ .chezmoi.homeDir }}"]
-
+{{ template "island.toml" (dict "net" `["abi.all"]`) }}
+{{ template "island-vars.toml" (list .chezmoi "XDG_CONFIG_HOME" "XDG_CACHE_HOME" "XDG_DATA_HOME" "XDG_STATE_HOME" "XDG_RUNTIME_DIR" "HOME") }}
 [[path_beneath]]
 allowed_access = ["read_file", "write_file", "ioctl_dev"]
 parent = [

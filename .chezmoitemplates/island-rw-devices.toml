@@ -1,0 +1,9 @@
+[[path_beneath]]
+allowed_access = ["read_file", "write_file"]
+parent = [
+    "/dev/full",
+    "/dev/null",
+    "/dev/random",
+    "/dev/urandom",
+    "/dev/zero",
+]

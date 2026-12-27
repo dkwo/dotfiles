@@ -1,18 +1,5 @@
-abi = 10
-
-[[ruleset]]
-handled_access_fs = ["abi.all"]
-handled_access_net = ["abi.all"]
-scoped = ["abi.all"]
-
-[[variable]]
-name = "HOME"
-literal = ["{{ .chezmoi.homeDir }}"]
-
-[[variable]]
-name = "XDG_RUNTIME_DIR"
-literal = ["/run/user/{{ .chezmoi.uid }}"]
-
+{{ template "island.toml" (dict "net" `["abi.all"]`) }}
+{{ template "island-vars.toml" (list .chezmoi "HOME" "XDG_RUNTIME_DIR") }}
 [[path_beneath]]
 allowed_access = ["abi.read_execute"]
 parent = [

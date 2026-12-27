@@ -1,10 +1,4 @@
-abi = 10
-
-[[ruleset]]
-handled_access_fs = ["abi.all"]
-handled_access_net = ["abi.all"]
-scoped = ["abi.all"]
-
+{{ template "island.toml" (dict "net" `["abi.all"]`) }}
 [[net_port]]
 allowed_access = ["bind_tcp"]
 port = [8888]

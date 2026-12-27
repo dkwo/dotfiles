@@ -1,29 +1,9 @@
-abi = 10
-
-[[ruleset]]
-handled_access_fs = ["abi.all"]
-scoped = ["abi.all"]
-
+{{ template "island.toml" }}
 [[path_beneath]]
 allowed_access = ["abi.read_execute"]
 parent = ["/usr/bin/signal-desktop", "/usr/lib"]
 
-[[variable]]
-name = "XDG_CONFIG_HOME"
-literal = ["{{ .chezmoi.homeDir }}/.config"]
-
-[[variable]]
-name = "XDG_CACHE_HOME"
-literal = ["{{ .chezmoi.homeDir }}/.cache"]
-
-[[variable]]
-name = "XDG_DATA_HOME"
-literal = ["{{ .chezmoi.homeDir }}/.local/share"]
-
-[[variable]]
-name = "XDG_RUNTIME_DIR"
-literal = ["/run/user/{{ .chezmoi.uid }}"]
-
+{{ template "island-vars.toml" (list .chezmoi "XDG_CONFIG_HOME" "XDG_CACHE_HOME" "XDG_DATA_HOME" "XDG_RUNTIME_DIR") }}
 [[path_beneath]]
 allowed_access = ["abi.read_write"]
 parent = [
@@ -78,12 +58,4 @@ parent = [
     "${XDG_DATA_HOME}/recently-used.xbel",
 ]
 
-[[path_beneath]]
-allowed_access = ["read_file", "write_file"]
-parent = [
-    "/dev/full",
-    "/dev/null",
-    "/dev/random",
-    "/dev/urandom",
-    "/dev/zero",
-]
+{{ template "island-rw-devices.toml" -}}

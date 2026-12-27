@@ -1,0 +1,17 @@
+{{- $c := first . -}}
+{{- $paths := dict
+    "HOME"            $c.homeDir
+    "XDG_CONFIG_HOME" (print $c.homeDir "/.config")
+    "XDG_CACHE_HOME"  (print $c.homeDir "/.cache")
+    "XDG_DATA_HOME"   (print $c.homeDir "/.local/share")
+    "XDG_STATE_HOME"  (print $c.homeDir "/.local/state")
+    "XDG_RUNTIME_DIR" (print "/run/user/" $c.uid)
+-}}
+{{- range $i, $name := rest . -}}
+{{ if $i }}
+
+{{ end -}}
+[[variable]]
+name = "{{ $name }}"
+literal = ["{{ or (get $paths $name) (fail (printf "unknown Island variable %s" $name)) }}"]
+{{- end }}
