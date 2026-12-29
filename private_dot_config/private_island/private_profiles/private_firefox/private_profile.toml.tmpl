@@ -5,5 +5,9 @@ name = "WAYLAND_DISPLAY"
 literal = "way-secure/firefox/wayland"
 
 [[env]]
+name = "PULSE_SERVER"
+literal = "unix:/run/user/{{ .chezmoi.uid }}/pulse/playback"
+
+[[env]]
 name = "TMPDIR"
 literal = "/run/user/{{ .chezmoi.uid }}/tmp/firefox"

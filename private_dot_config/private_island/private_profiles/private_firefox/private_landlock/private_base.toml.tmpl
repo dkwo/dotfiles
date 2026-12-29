@@ -6,7 +6,10 @@ parent = ["/usr/bin/firefox", "/usr/lib"]
 {{ template "island-vars.toml" (list .chezmoi "XDG_CONFIG_HOME" "XDG_CACHE_HOME" "XDG_RUNTIME_DIR") }}
 [[path_beneath]]
 allowed_access = ["abi.read_write"]
-parent = ["${XDG_RUNTIME_DIR}/way-secure/firefox/wayland"]
+parent = [
+"${XDG_RUNTIME_DIR}/way-secure/firefox/wayland",
+"${XDG_RUNTIME_DIR}/pulse/playback"
+]
 
 [[path_beneath]]
 allowed_access = [
