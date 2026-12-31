@@ -6,6 +6,7 @@
     "XDG_DATA_HOME"   (print $c.homeDir "/.local/share")
     "XDG_STATE_HOME"  (print $c.homeDir "/.local/state")
     "XDG_RUNTIME_DIR" (print "/run/user/" $c.uid)
+    "WAYLAND_DISPLAY" "wayland-1"
 -}}
 {{- range $i, $name := rest . -}}
 {{ if $i }}

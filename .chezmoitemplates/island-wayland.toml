@@ -1,0 +1,17 @@
+{{ template "island.toml" (dict "net" `["abi.all"]`) }}
+{{ template "island-vars.toml" (list .chezmoi "XDG_CONFIG_HOME" "XDG_RUNTIME_DIR" "WAYLAND_DISPLAY") }}
+[[path_beneath]]
+allowed_access = ["abi.read_write"]
+parent = ["${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY}"]
+
+[[path_beneath]]
+allowed_access = ["read_file"]
+parent = ["/usr/lib"]
+
+[[path_beneath]]
+allowed_access = ["abi.read_execute"]
+{{- if eq .chezmoi.arch "arm64" }}
+parent = ["/usr/lib/ld-linux-aarch64.so.1"]
+{{- else }}
+parent = ["/usr/lib/ld-linux-x86-64.so.2"]
+{{- end }}

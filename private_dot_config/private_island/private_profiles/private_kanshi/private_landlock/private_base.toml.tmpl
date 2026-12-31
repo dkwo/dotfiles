@@ -1,0 +1,8 @@
+{{ template "island-wayland.toml" . }}
+[[path_beneath]]
+allowed_access = ["abi.read_execute"]
+parent = ["/usr/bin/kanshi"]
+
+[[path_beneath]]
+allowed_access = ["read_file"]
+parent = ["${XDG_CONFIG_HOME}/kanshi"]
